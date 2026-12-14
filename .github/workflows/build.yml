@@ -51,10 +51,11 @@ jobs:
           source build/envsetup.sh
           lunch omni_Y21L-eng
           mka recoveryimage
+          cp -v ~/twrp/out/target/product/Y21L/recovery.img "$GITHUB_WORKSPACE/recovery.img"
 
       - name: Upload recovery.img
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-Vivo-Y21L
-          path: ${{ format('{0}/twrp/out/target/product/Y21L/recovery.img', env.HOME) }}
+          path: recovery.img
           if-no-files-found: error
